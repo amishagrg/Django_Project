@@ -1,0 +1,17 @@
+{% extends "base.html" %} {% block body %} {% include "nav.html" %} 
+{% for student in students %}
+<div class="card mb-3">
+  <div class="card-body">
+    <h5 class="card-title">{{ student.first_name }} {{ student.last_name }}</h5>
+    <p class="card-text">Age: {{ student.age }}</p>
+    <p class="card-text">Department: {{ student.department }}</p>
+    <p class="card-text">ID: {{ student.id }}</p>
+    <a href="{% url 'update_student' student.id %}" class="btn btn-primary">Edit</a>
+    <a href="{% url 'delete_student' student.id %}" class="btn btn-danger">Delete</a>
+    <a href="{% url 'retrive_student' student.id %}" class="btn btn-info">View</a>
+
+
+  </div>
+</div>
+{% endfor %}
+ {% endblock body %}

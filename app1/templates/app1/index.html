@@ -1,0 +1,65 @@
+{% extends 'base.html' %} {% block body %} {% include "nav.html" %}
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-sm rounded-3">
+        <div class="card-header bg-primary text-white text-center">
+          <h4 class="mb-0">Submit Your Details</h4>
+        </div>
+
+        <div class="card-body">
+          {% comment %}
+          <form action="" method="post">
+            {% csrf_token %}
+
+            <!-- Field 1 -->
+            <div class="mb-3">
+              <label class="form-label">First Name</label>
+              <input
+                type="text"
+                name="first_name"
+                class="form-control"
+                value="{{ instance.first_name }}"
+                required
+              />
+            </div>
+
+            <!-- Field 2 -->
+            <div class="mb-3">
+              <label class="form-label">Last Name</label>
+              <input
+                type="text"
+                name="last_name"
+                class="form-control"
+                value="{{ instance.last_name }}"
+                required
+              />
+            </div>
+
+            <!-- Field 3 -->
+            <div class="mb-3">
+              <label class="form-label">Age</label>
+              <input
+                name="age"
+                type="number"
+                class="form-control"
+                value="{{ instance.age }}"
+              />
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Submit</button>
+          </form>
+          {% endcomment %}
+
+          <form method="post" novalidate>
+            {% csrf_token %} {{ form.as_p }}
+            <button type="submit" class="btn btn-primary w-100">Submit</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock body %}

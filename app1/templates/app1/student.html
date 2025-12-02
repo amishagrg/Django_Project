@@ -1,0 +1,12 @@
+{% extends "base.html" %} {% block body %} {% include "nav.html" %}
+
+<div class="card mb-3">
+  <div class="card-body">
+    <h5 class="card-title">{{ student.first_name }} {{ student.last_name }}</h5>
+    <p class="card-text">Age: {{ student.age }}</p>
+    <p class="card-text">Department: {{ student.department }}</p>
+    <p class="card-text">ID: {{ student.id }}</p>
+  </div>
+</div>
+
+{% endblock body %}
