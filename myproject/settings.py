@@ -38,7 +38,6 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "app1",
-    "auth_service",
 ]
 
 MIDDLEWARE = [
@@ -88,6 +87,7 @@ DATABASES = {
 LOGIN_URL = "login_user"
 LOGOUT_REDIRECT_URL = "login_user"
 
+AUTH_USER_MODEL = 'app1.CustomUser'
 
 AUTH_PASSWORD_VALIDATORS = [
     {

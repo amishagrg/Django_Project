@@ -49,3 +49,23 @@ Examples of Authorization:
 
 - Redirects to login or homepage
 
+# Django Session
+- user le login garesi usko data session ma store hunxa jasle garda the website recognizes the same user across every page because of the session, without asking them to log in again.
+
+- A session is just a small, temporary storage area on the server that belongs to one specific user.
+
+## Example:
+
+- You log in → Django creates a session
+
+- Your user id is saved in the session
+
+- On every next page → Django knows it’s still us
+
+- You log out → session is deleted
+
+* Without a session:
+Every page load = new user (no memory)
+
+* With a session:
+Every page load = Django remembers us

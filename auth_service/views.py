@@ -23,9 +23,9 @@ def register_user(request):
 def login_user(request):
     next = request.GET.get("next") or request.POST.get("next")
     if request.method == "POST":
-        username = request.POST.get("username")
+        email = request.POST.get("username")
         password = request.POST.get("password")
-        user = authenticate(request, username=username, password=password)
+        user = authenticate(request, email=email, password=password)
         if user is not None:
             login(request, user)
             print("user is authenticated")

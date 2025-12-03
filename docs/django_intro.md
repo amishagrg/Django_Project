@@ -15,6 +15,9 @@
 5) Relational database
 
 6) Django Authentication
+- Session
+
+7) Static & Static files
 
 
 # Django
