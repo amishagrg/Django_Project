@@ -1,7 +1,18 @@
 from django.db import models
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
 
-# Existing model
+# These are used for:
+
+# Creating database tables (models)
+
+# Creating a custom user (AbstractBaseUser)
+
+# Handling permissions (PermissionsMixin)
+
+# Managing users (BaseUserManager)
+#------------------------------------------------
+
+# Existing model (paila kai)
 
 class Department(models.Model):
     name = models.CharField(max_length=50)
@@ -20,26 +31,26 @@ class Student(models.Model):
         return f"{self.first_name}"
 
 
-# Custom User manager
+# Custom User manager - This class tells django how to create users and superusers
 
 class CustomUserManager(BaseUserManager):
 
-    def create_user(self, email, phone_number, password=None, **extra_fields):
-        if not email:
+    def create_user(self, email, phone_number, password=None, **extra_fields): # creating a normal user
+        if not email: # if email is missing
             raise ValueError("The Email field must be set")
 
         email = self.normalize_email(email)
-        user = self.model(
+        user = self.model( # then, it creates the user
             email=email,
             phone_number=phone_number,
             **extra_fields
         )
 
         user.set_password(password)
-        user.save(using=self._db)
+        user.save(using=self._db) # saves encrypted password to database
         return user
 
-    def create_superuser(self, email, phone_number, password=None, **extra_fields):
+    def create_superuser(self, email, phone_number, password=None, **extra_fields): # creating a superuser(admin)
         extra_fields.setdefault("is_staff", True)
         extra_fields.setdefault("is_superuser", True)
         extra_fields.setdefault("is_active", True)
@@ -53,9 +64,9 @@ class CustomUserManager(BaseUserManager):
         return self.create_user(email, phone_number, password, **extra_fields)
 
 
-# Custom User model
+# Custom User model- My user table
 
-class CustomUser(AbstractBaseUser, PermissionsMixin):
+class CustomUser(AbstractBaseUser, PermissionsMixin): # This creates our own User table in the database.
 
     email = models.EmailField(unique=True)
     phone_number = models.CharField(max_length=15, unique=True)
@@ -68,9 +79,9 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
 
     date_joined = models.DateTimeField(auto_now_add=True)
 
-    objects = CustomUserManager()
+    objects = CustomUserManager() # replacing Django’s default manager with our own.
 
-    USERNAME_FIELD = 'email'
+    USERNAME_FIELD = 'email' # This tells Django to use EMAIL to login
     REQUIRED_FIELDS = ['phone_number']
 
     def __str__(self):
