@@ -37,7 +37,9 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "app1",
+    #
+    "auth_service.apps.AuthServiceConfig",
+    "app1.apps.App1Config",
 ]
 
 MIDDLEWARE = [
@@ -48,6 +50,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "app1.middleware.simple_middleware",
 ]
 
 ROOT_URLCONF = "myproject.urls"
@@ -87,7 +90,10 @@ DATABASES = {
 LOGIN_URL = "login_user"
 LOGOUT_REDIRECT_URL = "login_user"
 
-AUTH_USER_MODEL = 'app1.CustomUser'
+
+AUTH_USER_MODEL = "auth_service.CustomUser"
+
+# AUTH_USER_MODEL = "auth.User"
 
 AUTH_PASSWORD_VALIDATORS = [
     {

@@ -25,5 +25,5 @@ urlpatterns = [
     path("app1/", include("app1.urls")),
     path("register/", include("auth_service.urls")),
 ]
-urlpatterns += static(settings.STATIC_URL, document_root=settings.STATICFILES_DIRS[0])
+urlpatterns += static(settings.STATIC_URL, document_root=settings.STATICFILES_DIRS)
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

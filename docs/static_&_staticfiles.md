@@ -12,7 +12,7 @@
 django project --> Template
 ### Note= Template load hunu aghi it strictly loads static.
 
-✅ What does {% load static %} mean?
+What does {% load static %} mean?
 ```python
 {% load static %}
 ```
@@ -45,11 +45,11 @@ We must log in using username, not email.
 - It only gives us password  system,last login and basic authentication tools but it doesnot give us username, email, first_name, last_name. We must define those ourself. 
 That is why you can make:
 
-- Email as username ✅
+- Email as username 
 
-- Phone number login ✅
+- Phone number login 
 
-- Add photo, profile picture ✅
+- Add photo, profile picture 
 So:
 
 AbstractBaseUser gives us FREEDOM to create our own user system.

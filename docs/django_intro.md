@@ -16,8 +16,16 @@
 
 6) Django Authentication
 - Session
+- Cookies
 
 7) Static & Static files
+
+8) Signals
+
+9) Permissions & Middlewares
+
+10) DRF
+- API
 
 
 # Django
