@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Records</title>
+</head>
+<body>
+    <h1>Create Student</h1>
+    <form method="POST">
+        Name: <input type="text" name="name" id="name" required><br>
+        Age: <input type="number" name="age" id="age" required><br>
+        City: <input type="text" name="city" id="city" required><br>
+        <input type="submit" value="Submit">
+    </form>
+
+    <h2>Students</h2>
+    <ul id="studentsList"></ul>
+
+    <script type="text/javascript">
+        const form = document.querySelector('form');
+        const list = document.getElementById('studentsList');
+        const API_URL = 'http://127.0.0.1:8000/api/students/'; // change if needed
+        const LIST_URL = 'http://127.0.0.1:8000/api/students/'; // endpoint to fetch all students
+        async function fetchStudents() {
+            try {
+                const res = await fetch(LIST_URL);
+                const data = await res.json();
+
+                // handle pagination or direct array
+                const students = Array.isArray(data) ? data : data.results;
+
+                list.innerHTML = '';
+                students.forEach(s => {
+                    const li = document.createElement('li');
+                    li.textContent = `${s.name}, Age: ${s.age}, City: ${s.city}`;
+                    list.appendChild(li);
+                });
+            } catch (err) {
+                console.error('Error fetching students:', err);
+            }
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.querySelector('#name').value;
+            const age = parseInt(document.querySelector('#age').value);
+            const city = document.querySelector('#city').value;
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${Authorization}`,
+
+                },
+                body: JSON.stringify({ name, age, city })
+            });
+
+                if (!res.ok) throw new Error('Failed to create student');
+
+                const data = await res.json();
+                console.log('Created:', data);
+                form.reset();
+                fetchStudents();
+            } catch (err) {
+                console.error(err);
+            }
+        });
+
+        // Fetch existing students on page load
+        fetchStudents();
+    </script>
+</body>
+</html>
